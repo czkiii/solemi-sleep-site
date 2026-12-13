@@ -1,104 +1,13 @@
 <!doctype html>
 <html lang="hu">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Solemi Sleep – Interaktív demó</title>
-<style>
-:root{color-scheme:dark;--bg:#050d19;--card:#0a1a2c;--text:#f7faff;--muted:#a6bad0;--blue:#79b8ff;--line:#29415e}
-*{box-sizing:border-box}
-body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
-main{width:min(100%,29rem);margin:auto;padding:clamp(16px,5vw,26px);border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at top,#153351,transparent 70%),var(--card)}
-header,.summary div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{font-weight:650}.badge{color:var(--blue);font-size:.875rem;border:1px solid var(--line);border-radius:99px;padding:3px 10px}
-h1{font-size:clamp(1.3rem,5vw,1.8rem);line-height:1.2;margin:16px 0 6px}
-p{margin:8px 0;color:var(--muted)}
-.clock{display:grid;place-items:center;align-content:center;aspect-ratio:1;width:min(100%,9.25rem);margin:18px auto;border:1px solid #4777a6;border-radius:50%;box-shadow:inset 0 0 30px #153856;color:var(--blue);text-align:center}
-.clock strong{font-size:1.85rem;font-variant-numeric:tabular-nums;color:var(--text)}.clock span{font-size:.875rem}
-fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}legend{padding:0;margin-bottom:8px}
-.offsets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.offsets label{cursor:pointer;position:relative;text-align:center}.offsets input{position:absolute;opacity:0}
-.offsets span{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:9px;padding:3px;font-size:.85rem}
-.offsets input:checked+span{background:#1b426b;border-color:var(--blue)}
-.offsets input:focus-visible+span,button:focus-visible{outline:2px solid #badaff;outline-offset:3px}
-button{color:var(--text);font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:11px;min-height:44px;padding:7px 12px}
-#action{width:100%;background:#79b8ff;color:#081d34;font-weight:700;border-color:#79b8ff}
-#reset{background:transparent;color:var(--muted);margin-top:5px}
-.summary{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
-.summary h2{margin:0 0 4px;font-size:1rem}.summary span{color:var(--muted)}
-#feedback{min-height:1.5em;color:var(--blue)}.small{font-size:.875rem}
-</style>
+<link rel="stylesheet" href="./app.css">
+<script defer src="./app.js"></script>
 </head>
-<body>
-<main>
-<header><span class="brand">Solemi Sleep</span><span class="badge">Interaktív demó</span></header>
-<h1>Előbb az ölelés.</h1>
-<p>Az alvásnapló ráér. Próbáld ki, hogyan jegyezhetsz fel később egy babakocsis szundit.</p>
-<div class="clock"><strong id="clock">13:30</strong><span>mintaidő</span></div>
-<section id="controls" aria-label="Mintaalvás rögzítése">
-<fieldset><legend id="prompt">Mikor aludt el?</legend>
-<div class="offsets">
-<label><input name="offset" type="radio" value="0" checked><span>Most</span></label>
-<label><input name="offset" type="radio" value="5"><span>−5 perc</span></label>
-<label><input name="offset" type="radio" value="10"><span>−10 perc</span></label>
-<label><input name="offset" type="radio" value="15"><span>−15 perc</span></label>
-</div></fieldset>
-<button id="action" type="button">Elaludt</button>
-</section>
-<p id="feedback" aria-live="polite"></p>
-<section class="summary" id="summary" aria-label="Mintaalvás összesítése" hidden>
-<h2>Feljegyzett alvás</h2>
-<div><span>Elaludt</span><strong id="began"></strong></div>
-<div><span>Felébredt</span><strong id="ended"></strong></div>
-<div><span>Időtartam</span><strong id="duration"></strong></div>
-</section>
-<button id="reset" type="button">Demó újrakezdése</button>
-<p class="small">Fiktív adatok. Nem kell bejelentkezni, a demó nem ment és nem küld adatot.</p>
-</main>
-<script>
-"use strict";
-const byId = (id) => document.getElementById(id);
-const clock = byId("clock"), prompt = byId("prompt"), action = byId("action");
-const controls = byId("controls"), feedback = byId("feedback"), summary = byId("summary");
-const offsets = [...document.querySelectorAll('input[name="offset"]')];
-const startNow = 13 * 60 + 30, endNow = 14 * 60 + 20;
-let stage = "start", start = null;
-const hhmm = (t) => [Math.floor(t / 60), t % 60].map(n => String(n).padStart(2, "0")).join(":");
-const resetOffset = () => { offsets[0].checked = true; };
-action.addEventListener("click", () => {
-  const offset = Number(offsets.find(input => input.checked)?.value ?? 0);
-  if (stage === "start") {
-    start = startNow - offset;
-    stage = "end";
-    clock.textContent = hhmm(endNow);
-    prompt.textContent = "Mikor ébredt fel?";
-    action.textContent = "Felébredt";
-    resetOffset();
-    feedback.textContent = "Elalvás feljegyezve: " + hhmm(start) + ". A mintaóra előreugrott.";
-  } else if (stage === "end") {
-    const end = endNow - offset;
-    stage = "done";
-    byId("began").textContent = hhmm(start);
-    byId("ended").textContent = hhmm(end);
-    byId("duration").textContent = (end - start) + " perc";
-    summary.hidden = false;
-    controls.hidden = true;
-    feedback.textContent = "Megvan. Az alvás időpontjait utólag is fel tudtad jegyezni.";
-    byId("reset").focus();
-  }
-});
-byId("reset").addEventListener("click", () => {
-  stage = "start";
-  start = null;
-  clock.textContent = hhmm(startNow);
-  prompt.textContent = "Mikor aludt el?";
-  action.textContent = "Elaludt";
-  resetOffset();
-  summary.hidden = true;
-  controls.hidden = false;
-  feedback.textContent = "A demó újraindult.";
-  offsets[0].focus();
-});
-</script>
-</body>
+<body><div id="root"></div><noscript>A demó kipróbálásához engedélyezd a JavaScriptet.</noscript></body>
 </html>
