@@ -284,3 +284,17 @@ h2 { margin:0; font-size:clamp(2.3rem, 4.5vw, 4.2rem); line-height:1.03; letter-
 @media (max-width: 340px) {
   .phone { width:calc(100vw - 16px); }
 }
+
+#interactive-demo { scroll-margin-top:100px; }
+@media(max-width:900px){
+ .nav-links a[href="/support/"]{display:inline-flex;font-size:.80rem;align-items:center;min-height:44px}
+}
+@media(max-width:340px){
+ .nav{gap:8px}.nav-links{gap:6px}.nav-links .language{width:32px;height:32px}
+ .brand{gap:7px}.brand-mark{width:30px;height:30px}
+}
+.hero-grid>*{min-width:0}
+.phone-stage{min-width:0;width:100%;overflow:visible}
+.phone:has(.app-demo-frame){max-width:100%;width:min(360px,100%);height:720px}
+@media(max-width:720px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.phone:has(.app-demo-frame){width:100%;height:690px;min-height:0}}

@@ -7,28 +7,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Solemi Sleep – Interaktív demó</title>
 <link rel="stylesheet" href="./app.css">
-<style id="demo-today-scroll">
-/* The web embed can be shorter than the app. Scroll the whole Today view,
-   not two compressed lists, and reserve room above the fixed tab bar. */
-html:has(.today-screen) {
-  scroll-padding-block: 36px calc(var(--tab-height) + env(safe-area-inset-bottom) + 12px);
-}
-body:has(.today-screen) { min-width: 0; }
-.app-shell:has(.today-screen) { overflow-x: clip; }
-.app-main:has(.today-screen) { height: auto; overflow: visible; }
-.today-screen {
-  height: auto;
-  overflow: visible;
-  padding-bottom: calc(var(--tab-height) + env(safe-area-inset-bottom) + 24px);
-}
-.today-screen > .sleep-cards-stack {
-  flex: 0 0 auto;
-  grid-template-rows: auto;
-  overflow: visible;
-}
-.today-screen .sleep-cards-stack .today-card { height: auto; }
-.today-screen .sleep-cards-stack .scroll-list { overflow: visible; }
-</style>
 <script defer src="./app.js"></script>
 </head>
 <body><div id="root"></div><noscript>A demó kipróbálásához engedélyezd a JavaScriptet.</noscript></body>
