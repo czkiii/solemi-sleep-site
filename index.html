@@ -8,9 +8,10 @@
   <title>Solemi Sleep – Lásd, mi történt</title>
   <link rel="icon" type="image/png" href="/app-icon.png">
   <link rel="apple-touch-icon" href="/app-icon.png">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/visual-polish.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
   <header class="site-header">
     <nav class="nav shell" aria-label="Fő navigáció">
       <a class="brand" href="/" aria-label="Solemi Sleep kezdőlap">
@@ -24,12 +25,12 @@
         <a href="#funkciok">Funkciók</a>
         <a href="#csomagok">Csomagok</a>
         <a href="/support/">Támogatás</a>
-        <a class="language" href="#nyelvek" aria-label="Nyelv: magyar">HU</a>
+        <span class="language" aria-label="Magyar nyelvű weboldal">HU</span><details class="mobile-menu"><summary aria-label="Navigációs menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menü</span></summary><div class="mobile-menu-panel"><a href="#hogyan-mukodik">Hogyan működik?</a><a href="#funkciok">Funkciók</a><a href="#csomagok">Csomagok</a><a href="/support/">Támogatás</a></div></details>
       </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-grid shell">
@@ -42,7 +43,7 @@
             <a class="button secondary demo-fullscreen" href="/demo/">Teljes képernyős demó</a>
             <a class="button text-button" href="#hogyan-mukodik">Nézd meg, hogyan működik <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="hero-assurance"><span aria-hidden="true">✓</span> Android-kiadás előkészítés alatt &nbsp;·&nbsp; Saját adataitokból dolgozik</p>
+          <p class="hero-assurance"><span class="assurance-status"><span aria-hidden="true">✓</span> Android-kiadás előkészítés alatt</span><span class="assurance-demo">Ingyenes demó fiktív adatokkal</span></p>
         </div>
 
         <div class="phone-stage" aria-label="A Solemi Sleep mai nézetének bemutatója">
@@ -56,7 +57,7 @@
 
     <section class="proof-strip">
       <div class="shell proof-grid">
-        <span>Gyorsan használható</span><i></i><span>Saját adatokból építkezik</span><i></i><span>Nem ad kéretlen tanácsokat</span>
+        <span><b>1 koppintás</b> az alvás rögzítéséhez</span><i></i><span><b>5 / 10 / 15 perc</b> visszamenőleges kezdés</span><i></i><span><b>Saját napló</b>, saját ritmus</span>
       </div>
     </section>
 
@@ -64,13 +65,13 @@
       <div class="shell">
         <div class="section-kicker">A naplózás ritmusa</div>
         <div class="section-head">
-          <h2>Nem kell mindent<br><span>azonnal megjegyezned.</span></h2>
+          <h2>Nem kell mindent<br><span>fejben tartanod.</span></h2>
           <p>A Solemi a valódi napokat követi — nem egy tökéletes napirendet kér számon. Egy gombnyomás most, tisztább összkép később.</p>
         </div>
         <div class="steps-grid">
-          <article class="step-card"><span class="step-no">01</span><div class="step-icon">◉</div><h3>Indítsd el</h3><p>Amikor elalszik, egy mozdulattal indíthatod az alvást.</p></article>
-          <article class="step-card active"><span class="step-no">02</span><div class="step-icon">◷</div><h3>Javítsd később</h3><p>Ha lemaradtál róla, 5, 10 vagy 15 perccel visszamenőleg is korrigálhatsz.</p></article>
-          <article class="step-card"><span class="step-no">03</span><div class="step-icon">▥</div><h3>Nézd vissza</h3><p>Az előzmények és statisztikák megmutatják, mi változott a saját napjaitokban.</p></article>
+          <article class="step-card"><span class="step-no">01</span><div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m10 8 6 4-6 4z"/></svg></div><h3>Indítsd el</h3><p>Amikor elalszik, egy mozdulattal indíthatod az alvást.</p></article>
+          <article class="step-card active"><span class="step-no">02</span><div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 6.3M3 5v6h6M12 7v5l3 2"/></svg></div><h3>Javítsd később</h3><p>Ha lemaradtál róla, 5, 10 vagy 15 perccel visszamenőleg is korrigálhatsz.</p></article>
+          <article class="step-card"><span class="step-no">03</span><div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15v2m4-6v6m4-9v9"/></svg></div><h3>Nézd vissza</h3><p>Az előzmények és statisztikák megmutatják, mi változott a saját napjaitokban.</p></article>
         </div>
       </div>
     </section>
@@ -84,14 +85,14 @@
         </div>
         <div class="feature-layout">
           <div class="feature-large">
-            <div class="feature-orb" aria-hidden="true"><span>10ó<br><small>24p</small></span></div>
-            <div><span class="feature-label">MA</span><h3>Ébren vagy alszik — mindig tudod.</h3><p>A főképernyő egyértelmű állapotot mutat, és a nagy gombot akkor is eléred, amikor csak egy szabad kezed van.</p></div>
+            <div class="feature-orb" aria-hidden="true"><span>10 óra<br><small>24 perc</small></span></div>
+            <div><span class="feature-label">PÉLDA A NAPLÓBÓL</span><h3>Ébren vagy alszik — mindig tudod.</h3><p>A főképernyő egyértelmű állapotot mutat, és a nagy gombot akkor is eléred, amikor csak egy szabad kezed van.</p></div>
           </div>
           <div class="feature-list">
-            <article><span class="feature-symbol">◷</span><div><h3>Előzmények</h3><p>Napi bontásban visszanézheted az összes alvást, időtartammal és szerkesztéssel.</p></div></article>
-            <article><span class="feature-symbol">◌</span><div><h3>24 órás idővonal</h3><p>Egy pillantás alatt látható, mikor volt alvás a nap és az éjszaka során.</p></div></article>
-            <article><span class="feature-symbol">↗</span><div><h3>Saját statisztikák</h3><p>Leíró összesítések és jelentések arról, ami nálatok tényleg történt.</p></div></article>
-            <article><span class="feature-symbol">⌁</span><div><h3>Family Sync</h3><p>A tervezett családi csomaggal a közös napló több gondviselő eszközén is elérhető lehet.</p></div></article>
+            <article><span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><div><h3>Előzmények</h3><p>Napi bontásban visszanézheted az összes alvást, időtartammal és szerkesztéssel.</p></div></article>
+            <article><span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span><div><h3>24 órás idővonal</h3><p>Egy pillantás alatt látható, mikor volt alvás a nap és az éjszaka során.</p></div></article>
+            <article><span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-5 3 2 5-6"/></svg></span><div><h3>Saját statisztikák</h3><p>Leíró összesítések és jelentések arról, ami nálatok tényleg történt.</p></div></article>
+            <article><span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-5a4 4 0 0 1 5 4v1"/></svg></span><div><h3>Family Sync</h3><p>A tervezett családi csomaggal a közös napló több gondviselő eszközén is elérhető lehet.</p></div></article>
           </div>
         </div>
       </div>
@@ -99,7 +100,7 @@
 
     <section class="section privacy-section">
       <div class="shell privacy-card">
-        <div class="privacy-icon">✦</div>
+        <div class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4v5c0 5-3 8-8 10-5-2-8-5-8-10V7l8-4Z"/><path d="m8 12 3 3 5-6"/></svg></div>
         <div><div class="section-kicker">A ti történetetek</div><h2>A Solemi nem mondja meg,<br><span>hogyan kell aludnotok.</span></h2><p>Csak segít észrevenni, mi történt. Az elemzések a saját feljegyzéseitekre épülnek — nem általános normákra, nem diagnózisra.</p></div>
       </div>
     </section>
@@ -126,8 +127,9 @@
   <footer class="site-footer"><div class="footer-grid shell"><div><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><img src="/app-icon.png" alt=""></span><span>Solemi <em>Sleep</em></span></a><div class="footer-meta">solemi-sleep.app · Alvásnapló családoknak</div><nav class="footer-meta footer-links" aria-label="Közösségi oldalak">
         <a href="https://www.facebook.com/p/Solemi-Sleep-61597416870280/">Facebook</a>
         <a href="https://www.instagram.com/solemi.sleep/">Instagram</a>
-      </nav></div><nav class="footer-links" aria-label="Jogi és támogatási oldalak"><a href="/privacy/">Adatvédelem</a><a href="/terms/">Felhasználási feltételek</a><a href="/delete-account/">Fiók törlése</a><a href="/support/">Támogatás</a></nav></div></footer>
+      </nav></div><nav class="footer-links" aria-label="Jogi és támogatási oldalak"><a href="/privacy/">Adatvédelem</a><a href="/terms/">Felhasználási feltételek</a><a href="/delete-account/">Fiók törlése</a><a href="/support/">Támogatás</a><a href="/terms/#szolgaltato">Szolgáltatói adatok</a></nav></div></footer>
 
+<script defer src="/site-nav.js"></script>
 </body>
 </html>
 <!-- deploy-check -->
