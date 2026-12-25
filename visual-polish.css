@@ -246,3 +246,46 @@ h2 { font-size:clamp(2rem,3.55vw,3.15rem); line-height:1.13; font-weight:650; le
   .step-card h3 { font-size:1.08rem; margin-right:21px; }
   .step-no { right:16px;top:17px;font-size:.73rem; }
 }
+
+/* One semantic pricing matrix, no horizontal scrolling or duplicate cards. */
+.plan-compare { max-width:860px;margin-inline:auto;border:1px solid #435b78;border-radius:20px;overflow:hidden;background:#101e31; }
+.plan-table { border-collapse:collapse;table-layout:fixed;width:100%;font-size:1rem;color:#d9e3f1; }
+.plan-table col:first-child { width:43%; }
+.plan-table col:not(:first-child) { width:19%; }
+.plan-table th,.plan-table td { vertical-align:middle;border-bottom:1px solid #2d435e; padding:8px 15px; line-height:1.35; }
+.plan-table thead th { background:#192c44;text-align:center;padding:13px 8px; }
+.plan-table .feature-heading { text-align:left;padding-left:17px;color:#b5c7dc;font-size:.92rem;font-weight:600; }
+.plan-table thead strong,.plan-table thead small,.tier-name { display:block;line-height:1.35; }
+.plan-table .tier-name { color:#c6d5e8;font-size:.98rem;font-weight:650;margin-bottom:8px;white-space:nowrap; }
+.plan-table thead strong { color:#f0f5ff;font-size:1.65rem;letter-spacing:-.04em;font-weight:700;white-space:nowrap; }
+.plan-table thead small { font-size:.8rem;color:#b6c7dd;font-weight:400; }
+.plan-table thead .tier-family { background:#254667; }
+.plan-table tbody tr:nth-child(even) { background:#14243a; }
+.plan-table tbody th { text-align:left;font-weight:500;line-height:1.35;overflow-wrap:normal; }
+.plan-table tbody td { text-align:center; }
+.plan-table tbody td:nth-child(3) { background:rgba(143,197,255,.055); }
+.plan-table .yes { color:#a5cbff;font-size:1.08rem;font-weight:700; }
+.plan-table .no { color:#8295ac; }
+.plan-table tbody tr:last-child>* { border-bottom:0; }
+.plans .trial-note { max-width:860px;text-align:left; }
+@media(max-width:720px) {
+  .plan-compare { border-radius:14px; }
+  .plan-table { font-size:.86rem; }
+  .plan-table col:first-child { width:43%; }
+  .plan-table th,.plan-table td { padding:9px 5px; }
+  .plan-table tbody th { padding-left:11px;hyphens:auto; }
+  .plan-table thead th { padding:12px 3px; }
+  .plan-table .feature-heading { padding-left:11px;font-size:.78rem; }
+  .plan-table .tier-name { font-size:.8rem;margin-bottom:5px; }
+  .plan-table thead strong { font-size:1.16rem; }
+  .plan-table thead small { font-size:.68rem; }
+  .plan-table .yes { font-size:1rem; }
+  .plans .trial-note { font-size:.83rem;margin-top:12px;line-height:1.5; }
+}
+@media(max-width:350px) {
+  .plan-table { font-size:.78rem; }
+  .plan-table tbody th { padding-left:8px; }
+  .plan-table .tier-name { font-size:.74rem; }
+  .plan-table thead strong { font-size:1.04rem; }
+  .plan-table .feature-heading { padding-left:8px; }
+}
