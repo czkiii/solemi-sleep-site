@@ -213,3 +213,36 @@ h2 { font-size:clamp(2rem,3.55vw,3.15rem); line-height:1.13; font-weight:650; le
 .assurance-demo::before { content:"·"; margin-right:12px; color:var(--blue-2); }
 @media(max-width:480px) { .hero-assurance { display:grid;gap:3px; } .assurance-demo::before { content:none; } .assurance-demo { padding-left:17px; } }
 @media(max-width:900px){.nav-links > a[href="/delete-account/"]{display:inline-flex;min-height:44px;align-items:center;font-size:.91rem;}}
+/* Small-screen editorial pass: intentional line endings, less vertical
+   repetition, hanging list markers and one clear primary action. */
+@media(max-width:720px) {
+  .hero-copy p,.section-head p,.step-card p,.feature-large p,.feature-list p,.privacy-card p,.plan p,.trial-note,.closing p,.doc-content p,.doc-content li { text-wrap:pretty; }
+  .hero-copy h1,.section-head h2,.privacy-card h2,.closing h2,.page-hero h1,.feature-large h3 { text-wrap:balance; }
+  .hero-actions,.closing-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch; }
+  .hero-actions .primary,.closing-actions .primary { grid-column:1/-1;width:100%; }
+  .hero-actions .secondary,.hero-actions .text-button,.closing-actions .secondary { width:100%; min-height:49px; padding:9px 8px; font-size:.88rem; line-height:1.28; text-align:center; justify-content:center; text-wrap:balance; border-radius:11px; }
+  .hero-actions .text-button { border:1px solid var(--line); background:rgba(19,38,64,.55); gap:3px; }
+  .hero-actions .text-button span { margin-left:3px; }
+  .hero-assurance { margin-top:14px; }
+  .hero-grid { gap:25px; }
+  .step-card { display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px 13px;align-items:start;padding:19px; }
+  .step-card .step-icon { grid-column:1;grid-row:1/3;width:42px;height:42px;border-radius:12px; }
+  .step-card h3 { grid-column:2;grid-row:1;margin:2px 26px 0 0;line-height:1.3;text-wrap:pretty; }
+  .step-card p { grid-column:2;grid-row:2;margin:0; }
+  .step-no { right:19px;top:19px; }
+  .feature-list article { align-items:start; }
+  .plan li { display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start;line-height:1.45; }
+  .plan li::before { margin:0; }
+  .price { white-space:nowrap; }
+  .footer-grid > .footer-links { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px; }
+  .footer-grid > .footer-links a { min-height:35px;display:flex;align-items:center;line-height:1.35; }
+  .footer-grid > .footer-links a[href="/terms/#szolgaltato"] { grid-column:1/-1; }
+  .doc-content h2 { text-wrap:pretty; }
+}
+@media(max-width:350px) {
+  .hero-actions .secondary,.hero-actions .text-button,.closing-actions .secondary { font-size:.83rem; }
+  .step-card { padding:17px;gap:7px 11px;grid-template-columns:36px minmax(0,1fr); }
+  .step-card .step-icon { width:36px;height:36px; }
+  .step-card h3 { font-size:1.08rem; margin-right:21px; }
+  .step-no { right:16px;top:17px;font-size:.73rem; }
+}
